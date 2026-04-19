@@ -1,0 +1,312 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIGHTLY — Legal Awareness & Assistance System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand-block">
+                <div class="brand-mark"><i class="fas fa-balance-scale"></i></div>
+                <div>
+                    <div class="brand-title">RIGHTLY</div>
+                    <div class="brand-subtitle">Legal Awareness</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-page="home"><i class="fas fa-home"></i> Home</button>
+                <button class="nav-item" data-page="rights"><i class="fas fa-book-open"></i> Know Your Rights</button>
+                <button class="nav-item" data-page="risk"><i class="fas fa-chart-line"></i> Risk Predictor</button>
+                <button class="nav-item" data-page="contract"><i class="fas fa-file-contract"></i> Contract Detector</button>
+                <button class="nav-item" data-page="complaint"><i class="fas fa-envelope"></i> Complaint Generator</button>
+                <button class="nav-item" data-page="penalty"><i class="fas fa-gavel"></i> Penalty Estimator</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="nav-item" data-page="about"><i class="fas fa-info-circle"></i> About</button>
+                <button class="nav-item" data-page="settings"><i class="fas fa-cog"></i> Settings</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div>
+                    <div class="page-chip">LEGAL-TECH DASHBOARD</div>
+                    <h1 id="page-title-text">Dashboard</h1>
+                </div>
+                <button class="back-button" onclick="navigateToPage('home')"><i class="fas fa-arrow-left"></i> Back to Home</button>
+            </header>
+
+            <section class="page page-home active" id="page-home">
+                <div class="home-hero">
+                    <div class="hero-copy">
+                        <div class="hero-badge"><i class="fas fa-balance-scale"></i> PREMIUM LEGAL TECH</div>
+                        <h2>RIGHTLY</h2>
+                        <p class="hero-subtitle">Legal Awareness & Assistance System</p>
+                        <p class="hero-description">A polished legal-tech dashboard to explore rights, predict risk, scan contracts, draft complaints, and estimate penalties.</p>
+                        <div class="hero-actions">
+                            <button class="btn-primary" onclick="navigateToPage('rights')">Explore Modules</button>
+                            <button class="btn-secondary" onclick="navigateToPage('contract')">Start Contract Scan</button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-card">
+                            <span>RIGHTLY</span>
+                            <h3>Modern legal support for India-centric users.</h3>
+                            <p>Structured insight, case-ready guidance, and clean tools for citizens, professionals, and learners.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-cards-grid">
+                    <article class="module-card" onclick="navigateToPage('rights')">
+                        <div class="module-icon"><i class="fas fa-book-open"></i></div>
+                        <h3>Know Your Rights</h3>
+                        <p>Explore 20 legal scenarios, action plans, laws, and support guidance.</p>
+                    </article>
+                    <article class="module-card" onclick="navigateToPage('risk')">
+                        <div class="module-icon"><i class="fas fa-chart-area"></i></div>
+                        <h3>Legal Risk Predictor</h3>
+                        <p>Analyze everyday situations with clear risk levels and suggested next steps.</p>
+                    </article>
+                    <article class="module-card" onclick="navigateToPage('contract')">
+                        <div class="module-icon"><i class="fas fa-file-signature"></i></div>
+                        <h3>Contract Red Flag Detector</h3>
+                        <p>Paste text or upload an image to detect risky clauses and severity.</p>
+                    </article>
+                    <article class="module-card" onclick="navigateToPage('complaint')">
+                        <div class="module-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <h3>Complaint Generator</h3>
+                        <p>Draft a professional complaint letter and export it as a PDF.</p>
+                    </article>
+                    <article class="module-card" onclick="navigateToPage('penalty')">
+                        <div class="module-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <h3>Penalty Estimator</h3>
+                        <p>Estimate fines, repeat penalties, and category details for violations.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="page page-rights" id="page-rights">
+                <div class="panel-row">
+                    <div class="panel panel-left">
+                        <div class="section-intro">
+                            <span class="section-label">Know Your Rights</span>
+                            <h2>20 Legal Scenarios</h2>
+                            <p>Click any scenario to view the full legal overview, rights, actions, and helpline contacts.</p>
+                        </div>
+                        <div class="scenario-grid" id="scenario-grid"></div>
+                    </div>
+                    <div class="panel panel-right">
+                        <div class="detail-card" id="scenario-detail">
+                            <div class="empty-state">
+                                <i class="fas fa-info-circle"></i>
+                                <p>Select a scenario to view the full breakdown.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page page-risk" id="page-risk">
+                <div class="panel-row">
+                    <div class="panel panel-left">
+                        <div class="section-intro">
+                            <span class="section-label">Legal Risk Predictor</span>
+                            <h2>15 Risk Scenarios</h2>
+                            <p>Tap a scenario to expand risk assessment, explanation, and recommended action.</p>
+                        </div>
+                        <div class="risk-grid" id="risk-grid"></div>
+                    </div>
+                    <div class="panel panel-right">
+                        <div class="detail-card" id="risk-detail">
+                            <div class="empty-state">
+                                <i class="fas fa-chart-bar"></i>
+                                <p>Select a scenario to view the risk summary.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page page-contract" id="page-contract">
+                <div class="panel-row contract-panel">
+                    <div class="panel panel-left">
+                        <div class="section-intro">
+                            <span class="section-label">Contract Red Flag Detector</span>
+                            <h2>Text + OCR contract analysis</h2>
+                            <p>Paste contract terms or upload an image to scan for risky clauses.</p>
+                        </div>
+                        <div class="card card-surface">
+                            <label class="input-label" for="contract-input-text">Contract Text</label>
+                            <textarea id="contract-input-text" class="contract-textarea" placeholder="Paste contract text here..."></textarea>
+                            <label class="input-label" for="contract-image">Upload Contract Image</label>
+                            <div class="upload-row">
+                                <input type="file" id="contract-image" accept="image/*" onchange="handleContractUpload(event)">
+                                <button class="btn-primary" onclick="scanContractText()">Analyze Text</button>
+                            </div>
+                            <div class="ocr-progress" id="ocr-progress"></div>
+                        </div>
+                    </div>
+                    <div class="panel panel-right">
+                        <div class="detail-card" id="contract-results">
+                            <div class="empty-state">
+                                <i class="fas fa-search"></i>
+                                <p>Scan a contract to reveal highlighted red flags, severity, and suggestions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page page-complaint" id="page-complaint">
+                <div class="panel-row">
+                    <div class="panel panel-left">
+                        <div class="section-intro">
+                            <span class="section-label">Complaint Generator</span>
+                            <h2>Generate legal complaint letters</h2>
+                            <p>Complete the form and export a structured A4 PDF letter.</p>
+                        </div>
+                        <div class="card card-surface complaint-form-card">
+                            <form id="complaint-form">
+                                <div class="form-row split">
+                                    <div class="form-group">
+                                        <label for="complainant-name">Your Name</label>
+                                        <input type="text" id="complainant-name" placeholder="John Doe" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="complainant-phone">Phone</label>
+                                        <input type="tel" id="complainant-phone" placeholder="+91 9876543210" required>
+                                    </div>
+                                </div>
+                                <div class="form-row split">
+                                    <div class="form-group">
+                                        <label for="complainant-email">Email</label>
+                                        <input type="email" id="complainant-email" placeholder="john@example.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="complaint-location">Location</label>
+                                        <input type="text" id="complaint-location" placeholder="City, State" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="complaint-recipient">Recipient / Authority</label>
+                                    <input type="text" id="complaint-recipient" placeholder="District Magistrate / Company Name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="complaint-subject">Subject</label>
+                                    <input type="text" id="complaint-subject" placeholder="Brief subject of complaint" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="complaint-details">Complaint Details</label>
+                                    <textarea id="complaint-details" placeholder="Describe the issue clearly and concisely..." required></textarea>
+                                </div>
+                                <button type="button" class="btn-primary" onclick="generateComplaint()">Generate Letter</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="panel panel-right">
+                        <div class="section-intro">
+                            <span class="section-label">Preview & Export</span>
+                            <h2>Review your complaint</h2>
+                            <p>Copy text or download a polished A4 PDF with legal formatting.</p>
+                        </div>
+                        <div class="detail-card" id="complaint-preview">
+                            <div class="empty-state">
+                                <i class="fas fa-scroll"></i>
+                                <p>Fill the form and click generate to preview the complaint letter.</p>
+                            </div>
+                        </div>
+                        <div class="complaint-actions">
+                            <button id="copy-complaint-btn" class="btn-secondary" onclick="copyComplaint()" style="display:none;"><i class="fas fa-copy"></i> Copy Letter</button>
+                            <button id="download-complaint-btn" class="btn-secondary" onclick="downloadComplaintPDF()" style="display:none;"><i class="fas fa-file-pdf"></i> Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page page-penalty" id="page-penalty">
+                <div class="panel-row">
+                    <div class="panel panel-left">
+                        <div class="section-intro">
+                            <span class="section-label">Penalty Estimator</span>
+                            <h2>Estimated fines and categories</h2>
+                            <p>Select a violation and review the first and repeat offense penalties.</p>
+                        </div>
+                        <div class="card card-surface">
+                            <label class="input-label" for="violation-type">Violation Type</label>
+                            <select id="violation-type" class="select-field"></select>
+                            <button class="btn-primary" onclick="estimatePenalty()">Estimate Penalty</button>
+                        </div>
+                    </div>
+                    <div class="panel panel-right">
+                        <div class="detail-card" id="penalty-result">
+                            <div class="empty-state">
+                                <i class="fas fa-balance-scale-left"></i>
+                                <p>Select a violation to view penalty details.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page page-about" id="page-about">
+                <div class="section-panel">
+                    <div class="section-intro">
+                        <span class="section-label">About RIGHTLY</span>
+                        <h2>Modern legal awareness platform</h2>
+                        <p>RIGHTLY is built for real-world use with modern SaaS navigation and professional legal guidance.</p>
+                    </div>
+                    <div class="about-grid">
+                        <div class="about-card">
+                            <h3>Citizen-focused</h3>
+                            <p>Legal tools designed for clarity, not complexity.</p>
+                        </div>
+                        <div class="about-card">
+                            <h3>Insightful modules</h3>
+                            <p>Rights, risk prediction, contract analysis, complaints, and penalties in one place.</p>
+                        </div>
+                        <div class="about-card">
+                            <h3>Professional design</h3>
+                            <p>Premium brown theme with crisp spacing and polished cards.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page page-settings" id="page-settings">
+                <div class="section-panel">
+                    <div class="section-intro">
+                        <span class="section-label">Settings</span>
+                        <h2>Interface configuration</h2>
+                        <p>This page keeps the frontend structure consistent across the app.</p>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>Navigation</h3>
+                            <p>The sidebar remains persistent for fast module switching.</p>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Theme</h3>
+                            <p>Brown-toned aesthetic for a premium legal brand identity.</p>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Page flow</h3>
+                            <p>Each tool opens as its own page, not inline on the home screen.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
